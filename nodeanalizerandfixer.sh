@@ -347,9 +347,9 @@ if [[ -n $FLUXOS_VERSION ]]; then
           fi
           echo -e ""
           echo -e "${BOOK} ${YELLOW}Checking node status:${NC}"
-          getzelnodestatus=$($COIN_CLI getzelnodestatus)
-          node_status=$(jq -r '.status' <<< "$getzelnodestatus")
-          collateral=$(jq -r '.collateral' <<< "$getzelnodestatus")
+          getfluxnodestatus=$($COIN_CLI getfluxnodestatus)
+          node_status=$(jq -r '.status' <<< "$getfluxnodestatus")
+          collateral=$(jq -r '.collateral' <<< "$getfluxnodestatus")
           if [[ "$node_status" == "CONFIRMED" ]]; then
                   node_status_color="${SEA}$node_status"
           elif [[ "$node_status" == "STARTED" ]];then
@@ -1121,9 +1121,9 @@ if [[ "$($COIN_CLI  getinfo 2>/dev/null  | jq -r '.version' 2>/dev/null)" != "" 
 	fi
 	echo -e ""
 	echo -e "${BOOK} ${YELLOW}Checking node status:${NC}"
-	getzelnodestatus=$($COIN_CLI getzelnodestatus)
-	node_status=$(jq -r '.status' <<< "$getzelnodestatus")
-	collateral=$(jq -r '.collateral' <<< "$getzelnodestatus")
+	getfluxnodestatus=$($COIN_CLI getfluxnodestatus)
+	node_status=$(jq -r '.status' <<< "$getfluxnodestatus")
+	collateral=$(jq -r '.collateral' <<< "$getfluxnodestatus")
 	if [[ "$node_status" == "CONFIRMED" ]]; then
 		node_status_color="${SEA}$node_status"
 	elif [[ "$node_status" == "STARTED" ]];then
