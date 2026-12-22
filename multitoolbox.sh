@@ -709,6 +709,7 @@ function mongod_db_fix() {
       fi
       echo -e "${ARROW} ${CYAN}Restarting FluxOS and Benchmark...${NC}"
       if [[ -z $FLUXOS_VERSION ]]; then
+        sudo systemctl try-restart fluxbenchd@$USER > /dev/null 2>&1
         sudo systemctl restart zelcash > /dev/null 2>&1
         pm2 restart flux > /dev/null 2>&1
       else
@@ -781,6 +782,7 @@ function mongod_db_fix() {
           string_limit_x_mark "MongoDB was not installed................................."
         fi
         echo -e "${ARROW} ${CYAN}Restarting FluxOS and Benchmark...${NC}"
+        sudo systemctl try-restart fluxbenchd@$USER > /dev/null 2>&1
         sudo systemctl restart zelcash > /dev/null 2>&1
         pm2 restart flux > /dev/null 2>&1
         sleep 5
@@ -859,6 +861,7 @@ function node_reconfiguration() {
 		if [[ "$reset" == "0" ]]; then
       if [[ -z $FLUXOS_VERSION ]]; then
         echo -e "${ARROW} ${CYAN}Restarting FluxOS and Benchmark...${NC}"
+        sudo systemctl try-restart fluxbenchd@$USER > /dev/null 2>&1
         sudo systemctl restart zelcash > /dev/null 2>&1
         pm2 restart flux > /dev/null 2>&1
       else

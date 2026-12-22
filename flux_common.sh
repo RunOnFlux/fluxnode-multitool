@@ -1642,6 +1642,7 @@ function thunder_mode(){
  if [[ "$1" == "" ]]; then
     echo -e "${ARROW}${GREEN} [BenchD] ${CYAN}Restarting service... ${NC}"
     if [[ -z $FLUXOS_VERSION ]]; then
+      sudo systemctl try-restart fluxbenchd@$USER > /dev/null 2>&1
       sudo systemctl restart zelcash > /dev/null 2>&1
     else
       sudo systemctl restart fluxd > /dev/null 2>&1
@@ -2587,22 +2588,16 @@ function create_service_scripts() {
       echo "Directory $directory does not exist."
   fi
 	echo -e "${BOOK} ${CYAN}Pre-start process starting...${NC}"
-	echo -e "${BOOK} ${CYAN}Checking if benchmark or daemon is running${NC}"
-	bench_status_pind=$(pgrep fluxbenchd)
+	echo -e "${BOOK} ${CYAN}Checking if the daemon is running${NC}"
+	# fluxbenchd is left running: it runs under fluxbenchd@<account>.service, or
+	# inside this service when fluxd starts it, and this service's stop ends it.
 	daemon_status_pind=$(pgrep fluxd)
-	if [[ "$bench_status_pind" == "" && "$daemon_status_pind" == "" ]]; then
+	if [[ "$daemon_status_pind" == "" ]]; then
 	  echo -e "${BOOK} ${CYAN}No running instance detected...${NC}"
 	else
-	  if [[ "$bench_status_pind" != "" ]]; then
-		echo -e "${WORNING} Running benchmark process detected${NC}"
-		echo -e "${WORNING} Killing benchmark...${NC}"
-		sudo killall -9 fluxbenchd > /dev/null 2>&1  && sleep 2
-	  fi
-	  if [[ "$daemon_status_pind" != "" ]]; then
-		echo -e "${WORNING} Running daemon process detected${NC}"
-		echo -e "${WORNING} Killing daemon...${NC}"
-		sudo killall -9 fluxd > /dev/null 2>&1  && sleep 2
-	  fi
+	  echo -e "${WORNING} Running daemon process detected${NC}"
+	  echo -e "${WORNING} Killing daemon...${NC}"
+	  sudo killall -9 fluxd > /dev/null 2>&1  && sleep 2
 	  sudo fuser -k 16125/tcp > /dev/null 2>&1 && sleep 1
 	fi
 	bench_status_pind=$(pgrep zelbenchd)
@@ -2844,6 +2839,7 @@ function upnp_enable() {
 	if [[ "$1" != "install" ]]; then
 		echo -e "${ARROW} ${CYAN}Restarting FluxOS and Benchmark.....${NC}"
     if [[ -z $FLUXOS_VERSION ]]; then
+		  sudo systemctl try-restart fluxbenchd@$USER > /dev/null 2>&1
 		  sudo systemctl restart zelcash  > /dev/null 2>&1
 		  pm2 restart flux  > /dev/null 2>&1
     else
