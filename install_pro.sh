@@ -683,13 +683,16 @@ get_ip "install"
 create_swap
 install_packages
 create_conf
+# The fluxbench package enables fluxbenchd@<account>.service for the account
+# zelcash.service runs fluxd as, so zelcash.service exists before the packages
+# are installed.
+create_service_scripts
+create_service "install"
 install_daemon
 zk_params
 if [[ "$BOOTSTRAP_SKIP" == "0" ]]; then
 	bootstrap_new "install"
 fi
-create_service_scripts
-create_service "install"
 selfhosting "install"
 install_process
 start_daemon
