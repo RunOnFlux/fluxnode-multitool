@@ -2670,6 +2670,7 @@ function create_service() {
 		Type=forking
 		User=$USER
 		Group=$USER
+		RuntimeDirectory=fluxd
 		ExecStart=/home/$USER/start_daemon_service.sh
 		ExecStop=-/home/$USER/stop_daemon_service.sh
 		Restart=always
